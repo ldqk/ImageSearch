@@ -430,7 +430,7 @@ public sealed class ImageIndexService : Disposable
 
         var removed = false;
         var removes = Index.Keys.Except(allPaths).ToList();
-        if (removes.Count>10000)
+        if (removes.Count>100_000)
         {
             var result = Application.Current.Dispatcher.Invoke(() =>
                 MessageBox.Show(Application.Current.MainWindow, $"检测到需要移除的索引数量为{removes.Count}，请确认是否需要继续移除无效索引？", "提示", MessageBoxButton.OKCancel, MessageBoxImage.Warning));
